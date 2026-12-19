@@ -10,7 +10,7 @@ DATA = ROOT/'data/generated/v2'
 OUT = ROOT/'experiment/result/v2'
 MODELS = ROOT/'model/v2'
 INPUT = 'temperature smoke dtemp dsmoke age eta neighbor_temp neighbor_smoke available loss hazard_distance missing time max_temp max_smoke coverage observed_count'.split()
-SPLITS = [('train',10000,1000),('validation',11000,200),('test',11200,300)]
+SPLITS = [('train',10000,1000),('validation',15000,200),('test',17000,300)]
 CONDITIONS = ['normal','delayed','failure','rapid','no_fire','combined']
 
 
@@ -36,7 +36,7 @@ def scenario(seed):
     rng = random.Random(seed)
     case = CONDITIONS[seed%6]
     layout = 'A'
-    if seed>=11200 and seed%5==0:
+    if seed>=17000 and seed%5==0:
         case, layout = 'unseen', rng.choice(['B','C'])
     delay = rng.choice([3,5,10,20,30]) if case in ('delayed','combined','unseen') else 0
     failure = rng.choice([.1,.3,.5]) if case in ('failure','combined','unseen') else 0
@@ -77,7 +77,8 @@ def scenario(seed):
                             view[node].crowd if node in view else -1,*context(sim,agent,node,eta)])
         sim.move({})
     for row in records:
-        row.append(history[row[2]+row[12]][row[4]])
+        eta = row[7+INPUT.index("eta")]
+        row.append(history[row[2]+eta][row[4]])
     return records
 
 

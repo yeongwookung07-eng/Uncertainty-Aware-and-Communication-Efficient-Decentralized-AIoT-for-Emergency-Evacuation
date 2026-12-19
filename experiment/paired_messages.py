@@ -6,7 +6,7 @@ import pandas as pd
 import torch
 from environment.simulation import Simulation, route
 from experiment.agents import forecast, distances, vector, message
-from experiment.distributed_data import DATA, ROOT, context
+from experiment.distributed_data import DATA, ROOT, MODELS, context
 from experiment.risk import features, predict
 from experiment.train_distributed import TabPredictor
 from experiment.value import rollout, COLUMNS
@@ -14,9 +14,56 @@ from experiment.value import rollout, COLUMNS
 FIELDS = 'predicted variance delta receiver_age crowd usage alternatives bytes capacity since_sent neighbors exit_available temperature smoke risk exit distance delay loss'.split()
 
 
-def intervention(seed, predictor, previous):
+def message_inputs(sim, candidates, predictor):
+    # Local traffic counters count prior guidance requests per source node.
+    rows, inputs = [], []
+    for d,n,obs in candidates:
+        owner = sim.owner[n]
+        view = sim.views[owner]
+        inputs.append(context(sim,owner,n,max(1,distances(d)[n])))
+        ack = sim.ack.get((d,n))
+        alternatives = sum(not v.startswith('R') and v!=n and
+                           (v not in view or not view[v].closed) for v in sim.graph[d])
+        size = len(f'{n},{obs.time},{obs.temperature:.3f},{obs.smoke:.4f},{obs.crowd},{int(obs.closed)}'.encode())
+        degree = sum(not v.startswith(('R','E')) for v in sim.graph[owner])
+        rows.append([obs.slope,sim.time-ack if ack is not None else -1,obs.crowd,
+                     sim.usage[n],alternatives,size,sim.budget,
+                     sim.time-sim.last_sent[d,n] if (d,n) in sim.last_sent else -1,
+                     degree,int(not obs.closed) if n.startswith('E') else -1,
+                     obs.temperature,obs.smoke,obs.risk,int(n.startswith('E')),
+                     distances(d)[n],sim.delay,sim.loss])
+    votes = predictor.votes(np.asarray(inputs,dtype='float32'))
+    return np.column_stack((votes.mean(1),votes.var(1),rows))
+
+
+class LocalSimulation(Simulation):
+    layout = 'A'
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.ack = {}
+        self.usage = Counter()
+
+    def deliver(self,packets):
+        super().deliver(packets)
+        # Assume immediate acknowledgments of delivered packets.
+        for dest,view in self.views.items():
+            for n,obs in view.items():
+                if dest!=self.owner[n]:
+                    self.ack[dest,n] = obs.time
+
+    def move(self,directions):
+        waiting = Counter(n for i,n in self.people.items() if i not in self.transit)
+        result = super().move(directions)
+        for n,count in waiting.items():
+            if n in self.sensors and n not in self.failed:
+                self.usage[n] += count
+        return result
+
+
+def intervention(seed, predictor, previous, risk):
     rng = random.Random(seed)
-    sim = Simulation(seed=seed,people=rng.randint(120,300),fires=rng.randint(1,3),
+    sim = LocalSimulation(seed=seed,people=rng.randint(120,300),fires=rng.randint(1,3),
                      loss=rng.choice([0,.3,.5,.7]),delay=rng.choice([0,1,3,5]),
                      failure=rng.choice([0,.1,.3]),budget=rng.choice([.1,.25,.5,1]))
     sim.layout = 'A'
@@ -32,21 +79,7 @@ def intervention(seed, predictor, previous):
     sim.fire()
     sim.sense_and_send()
     candidates = [p[2:] for p in rng.sample(packets,12)]
-    neighbors = Counter(p[3] for p in packets)
-    usage = Counter(n for _,n in sim.transit.values())
-    rows = []
-    for d,n,obs in candidates:
-        last = sim.views[d].get(n)
-        # Simulation assumes acknowledgments for receiver timestamps.
-        alternatives = sum(v not in sim.views[d] or not sim.views[d][v].closed
-                           for v in sim.graph[d] if not v.startswith('R') and v!=n)
-        size = len(f'{n},{obs.time},{obs.temperature:.3f},{obs.smoke:.4f},{obs.crowd},{int(obs.closed)}'.encode())
-        rows.append([obs.slope,sim.time-last.time if last else -1,obs.crowd,usage[n],
-                     alternatives,size,int(len(packets)*sim.budget),
-                     sim.time-sim.last_sent[d,n] if (d,n) in sim.last_sent else -1,
-                     neighbors[n],int(not obs.closed) if n.startswith('E') else -1,
-                     obs.temperature,obs.smoke,obs.risk,int(n.startswith('E')),
-                     distances(d)[n],sim.delay,sim.loss])
+    rows = message_inputs(sim,candidates,predictor)
     for _ in range(sim.delay):
         sim.move({})
         sim.time += 1
@@ -63,13 +96,18 @@ def intervention(seed, predictor, previous):
         else:
             view[n] = old
     votes = predictor.votes(np.array(inputs,dtype='float32'))
-    mean,var = votes.mean(1),votes.var(1)
+    mean = risk.predict_proba(np.asarray(inputs,dtype="float32"))[:,1]
+    var = votes.var(1)
     views = {f'J{i}':{} for i in range(12)}
     for i,(d,n) in enumerate(pairs):
         views[d][n] = forecast(sim.views[d].get(n),mean[i],np.sqrt(var[i]))
     signs = {n:route(sim.graph,n,views[sim.owner[n]],sim.time,'B3')
              for n in sim.nodes if n[0] in 'JC'}
-    baseline = rollout(sim,signs)
+    # Rollouts only advance movement, without updating the live guidance counters.
+    from copy import copy
+    base = copy(sim)
+    base.usage = sim.usage.copy()
+    baseline = rollout(base,signs)
     old_p,old_std = predict(previous,features([vector(sim,*args) for args in candidates]))
     for i,(d,n,obs) in enumerate(candidates):
         j = len(pairs)+i
@@ -79,17 +117,19 @@ def intervention(seed, predictor, previous):
         for start in signs:
             if sim.owner[start]==d:
                 updated[start] = route(sim.graph,start,view,sim.time,'B3')
-        cost = rollout(sim,updated) if updated!=signs else baseline
-        yield [seed,d,n,mean[j],var[j],*rows[i],*message(sim,d,n,obs,old_p[i],old_std[i]),
+        base.usage = sim.usage.copy()
+        cost = rollout(base,updated) if updated!=signs else baseline
+        yield [seed,d,n,*rows[i],*message(sim,d,n,obs,old_p[i],old_std[i]),
                baseline,cost,baseline-cost]
 
 
 if __name__=='__main__':
     torch.set_num_threads(1)
     predictor = TabPredictor(8)
+    risk = joblib.load(MODELS/"risk.joblib")
     previous = joblib.load(ROOT/'model/risk.joblib')
-    for split,start,count in [('train',12000,1000),('validation',13000,200),('test',13200,300)]:
-        data = [row for seed in range(start,start+count) for row in intervention(seed,predictor,previous)]
+    for split,start,count in [('train',20000,1000),('validation',23000,200),('test',26000,300)]:
+        data = [row for seed in range(start,start+count) for row in intervention(seed,predictor,previous,risk)]
         frame = pd.DataFrame(data,columns=['seed','receiver','node',*FIELDS,
                              *['old_'+c for c in COLUMNS],'without','with','value'])
         frame.to_csv(DATA/f'messages_{split}.csv.gz',index=False)

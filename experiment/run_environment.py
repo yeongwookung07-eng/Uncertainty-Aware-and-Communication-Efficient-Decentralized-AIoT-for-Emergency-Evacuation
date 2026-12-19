@@ -7,7 +7,7 @@ from environment.simulation import Simulation
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--policy', choices=[f'B{i}' for i in range(6)] + ['AEGIS','AEGIS-TabM','AEGIS-DualTabM'], default='B3')
+    parser.add_argument('--policy', choices=[f'B{i}' for i in range(6)] + ['AEGIS','AEGIS-TabM','AEGIS-DualTabM','AEGIS-v2'], default='B3')
     for name, default in dict(seed=1, people=150, delay=3, fires=1, loss=.3, budget=1., failure=.1).items():
         parser.add_argument('--'+name, type=type(default), default=default)
     parser.add_argument('--server-down', action='store_true')
@@ -15,7 +15,11 @@ def main():
     parser.add_argument('--closed-exit', choices=['E0','E1','E2','E3'])
     args = vars(parser.parse_args())
     closed = args.pop('closed_exit')
-    if args['policy'].startswith('AEGIS'):
+    if args['policy']=='AEGIS-v2':
+        from experiment.cooperative import Cooperative
+        args.pop('policy')
+        sim = Cooperative(**args)
+    elif args['policy'].startswith('AEGIS'):
         from experiment.agents import Agents
         policy = args.pop('policy')
         predictor = 'risk' if policy == 'AEGIS' else 'tabm'
