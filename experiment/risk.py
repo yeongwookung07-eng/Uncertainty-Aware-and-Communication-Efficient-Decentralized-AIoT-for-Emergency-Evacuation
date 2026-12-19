@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import NamedTuple
 import joblib
 import numpy as np
 
@@ -16,6 +17,16 @@ def features(values):
 def predict(models, x):
     probabilities = np.array([model.predict_proba(x)[:, 1] for model in models])
     return probabilities.mean(axis=0), probabilities.std(axis=0)
+
+
+class TabMRisk(NamedTuple):
+    mean_risk: np.ndarray
+    prediction_variance: np.ndarray
+
+
+def tabm_risk(votes):
+    """Population variance across the eight sigmoid probabilities per observation."""
+    return TabMRisk(votes.mean(axis=1), votes.var(axis=1))
 
 
 def tabular():
@@ -82,10 +93,10 @@ def train():
     for split, (values, truth) in [('validation', (valid,target)), ('test',load('test'))]:
         temp, smoke, slope, age, _, _, eta, missing = values.T
         last = np.where(missing, y.mean(), ((temp-20)/80+smoke)/2)
-        ensemble = probabilities(values)
+        ensemble = tabm_risk(probabilities(values))
         for name, (p, std) in {
             'last': (last, None), 'linear': (last+slope*(age+eta), None),
-            'risk': predict(models,values), 'tabm': (ensemble.mean(1),ensemble.std(1))
+            'risk': predict(models,values), 'tabm': (ensemble.mean_risk, np.sqrt(ensemble.prediction_variance))
         }.items():
             p = p.clip(0,1)
             rows.append(dict(split=split, model=name, auc=roc_auc_score(truth,p),

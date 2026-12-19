@@ -4,7 +4,7 @@ import heapq
 import joblib
 import numpy as np
 from environment.simulation import Simulation, Reading, building, route
-from experiment.risk import MODEL, features, predict
+from experiment.risk import MODEL, features, predict, tabm_risk
 
 
 def blocked_edges(layout):
@@ -72,15 +72,19 @@ class Agents(Simulation):
             self.models = joblib.load(MODEL / 'risk.joblib')
         self.signs = {}
 
+    def predict_tabm(self, rows):
+        import torch
+        with torch.no_grad():
+            inputs = (torch.from_numpy(features(rows))-self.mean)/self.scale
+            votes = self.net(inputs).sigmoid().squeeze(-1).numpy()
+        return tabm_risk(votes)
+
     def estimate(self, rows):
-        x = features(rows)
         if self.predictor == 'tabm':
-            import torch
-            with torch.no_grad():
-                output = self.net((torch.from_numpy(x)-self.mean)/self.scale).sigmoid()
-                votes = output.squeeze(-1).numpy()
-            return votes.mean(1), votes.std(1)
-        return predict(self.models, x)
+            result = self.predict_tabm(rows)
+            # The routing cost and trained message regressor use probability units.
+            return result.mean_risk, np.sqrt(result.prediction_variance)
+        return predict(self.models, features(rows))
 
     def order_packets(self, packets):
         if not packets:

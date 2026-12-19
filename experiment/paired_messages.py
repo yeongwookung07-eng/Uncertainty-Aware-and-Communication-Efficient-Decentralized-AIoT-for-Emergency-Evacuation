@@ -1,0 +1,96 @@
+from collections import Counter
+import random
+import joblib
+import numpy as np
+import pandas as pd
+import torch
+from environment.simulation import Simulation, route
+from experiment.agents import forecast, distances, vector, message
+from experiment.distributed_data import DATA, ROOT, context
+from experiment.risk import features, predict
+from experiment.train_distributed import TabPredictor
+from experiment.value import rollout, COLUMNS
+
+FIELDS = 'predicted variance delta receiver_age crowd usage alternatives bytes capacity since_sent neighbors exit_available temperature smoke risk exit distance delay loss'.split()
+
+
+def intervention(seed, predictor, previous):
+    rng = random.Random(seed)
+    sim = Simulation(seed=seed,people=rng.randint(120,300),fires=rng.randint(1,3),
+                     loss=rng.choice([0,.3,.5,.7]),delay=rng.choice([0,1,3,5]),
+                     failure=rng.choice([0,.1,.3]),budget=rng.choice([.1,.25,.5,1]))
+    sim.layout = 'A'
+    if rng.random()<.5:
+        sim.closed.add(f'E{seed%4}')
+    for _ in range(rng.randrange(5,65)):
+        sim.fire()
+    for _ in range(rng.randint(3,8)):
+        sim.step()
+    packets = []
+    sim.deliver = packets.extend
+    sim.time += 1
+    sim.fire()
+    sim.sense_and_send()
+    candidates = [p[2:] for p in rng.sample(packets,12)]
+    neighbors = Counter(p[3] for p in packets)
+    usage = Counter(n for _,n in sim.transit.values())
+    rows = []
+    for d,n,obs in candidates:
+        last = sim.views[d].get(n)
+        # Simulation assumes acknowledgments for receiver timestamps.
+        alternatives = sum(v not in sim.views[d] or not sim.views[d][v].closed
+                           for v in sim.graph[d] if not v.startswith('R') and v!=n)
+        size = len(f'{n},{obs.time},{obs.temperature:.3f},{obs.smoke:.4f},{obs.crowd},{int(obs.closed)}'.encode())
+        rows.append([obs.slope,sim.time-last.time if last else -1,obs.crowd,usage[n],
+                     alternatives,size,int(len(packets)*sim.budget),
+                     sim.time-sim.last_sent[d,n] if (d,n) in sim.last_sent else -1,
+                     neighbors[n],int(not obs.closed) if n.startswith('E') else -1,
+                     obs.temperature,obs.smoke,obs.risk,int(n.startswith('E')),
+                     distances(d)[n],sim.delay,sim.loss])
+    for _ in range(sim.delay):
+        sim.move({})
+        sim.time += 1
+        sim.fire()
+    pairs = [(f'J{i}',n) for i in range(12) for n in sim.sensors]
+    inputs = [context(sim,d,n,max(1,distances(d)[n])) for d,n in pairs]
+    for d,n,obs in candidates:
+        view = sim.views[d]
+        old = view.get(n)
+        view[n] = obs
+        inputs.append(context(sim,d,n,max(1,distances(d)[n])))
+        if old is None:
+            del view[n]
+        else:
+            view[n] = old
+    votes = predictor.votes(np.array(inputs,dtype='float32'))
+    mean,var = votes.mean(1),votes.var(1)
+    views = {f'J{i}':{} for i in range(12)}
+    for i,(d,n) in enumerate(pairs):
+        views[d][n] = forecast(sim.views[d].get(n),mean[i],np.sqrt(var[i]))
+    signs = {n:route(sim.graph,n,views[sim.owner[n]],sim.time,'B3')
+             for n in sim.nodes if n[0] in 'JC'}
+    baseline = rollout(sim,signs)
+    old_p,old_std = predict(previous,features([vector(sim,*args) for args in candidates]))
+    for i,(d,n,obs) in enumerate(candidates):
+        j = len(pairs)+i
+        view = views[d].copy()
+        view[n] = forecast(obs,mean[j],np.sqrt(var[j]))
+        updated = signs.copy()
+        for start in signs:
+            if sim.owner[start]==d:
+                updated[start] = route(sim.graph,start,view,sim.time,'B3')
+        cost = rollout(sim,updated) if updated!=signs else baseline
+        yield [seed,d,n,mean[j],var[j],*rows[i],*message(sim,d,n,obs,old_p[i],old_std[i]),
+               baseline,cost,baseline-cost]
+
+
+if __name__=='__main__':
+    torch.set_num_threads(1)
+    predictor = TabPredictor(8)
+    previous = joblib.load(ROOT/'model/risk.joblib')
+    for split,start,count in [('train',12000,1000),('validation',13000,200),('test',13200,300)]:
+        data = [row for seed in range(start,start+count) for row in intervention(seed,predictor,previous)]
+        frame = pd.DataFrame(data,columns=['seed','receiver','node',*FIELDS,
+                             *['old_'+c for c in COLUMNS],'without','with','value'])
+        frame.to_csv(DATA/f'messages_{split}.csv.gz',index=False)
+        print(split,len(frame),frame.value.ne(0).sum(),flush=True)

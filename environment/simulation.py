@@ -31,6 +31,8 @@ class Reading:
     crowd: int
     closed: bool
     slope: float
+    temperature_delta: float = 0.
+    smoke_delta: float = 0.
 
     @property
     def risk(self):
@@ -89,6 +91,8 @@ class Simulation:
         self.owner = {n: n if n[0]=='J' else next(iter(self.graph[n])) for n in self.nodes}
         self.views = defaultdict(dict)
         self.previous = {}
+        self.last_measurement = {}
+        self.last_sent = {}
         self.pending = defaultdict(list)
         self.closed = set()
         self.static = {n: route(self.graph, n, {}, 0, 'B0') for n in self.nodes}
@@ -115,7 +119,10 @@ class Simulation:
             risk = (smoke + (temp-20)/80)/2
             change = risk - self.previous.get(n, risk)
             self.previous[n] = risk
-            obs = Reading(self.time, temp, smoke, crowd[n], n in self.closed, change)
+            old_temp, old_smoke = self.last_measurement.get(n, (temp, smoke))
+            self.last_measurement[n] = temp, smoke
+            obs = Reading(self.time, temp, smoke, crowd[n], n in self.closed, change,
+                          temp-old_temp, smoke-old_smoke)
             owner = self.owner[n]
             self.views[owner][n] = obs
             index = int(owner[1:])
@@ -137,6 +144,7 @@ class Simulation:
     def deliver(self, packets):
         for _, _, dest, n, obs in packets[:int(len(packets)*self.budget)]:
             self.sent += 1
+            self.last_sent[dest,n] = self.time
             if self.radio.random() >= self.loss and not (
                     self.outage and self.outage[0] <= self.time < self.outage[1]):
                 self.pending[self.time+self.delay].append((dest,n,obs))
