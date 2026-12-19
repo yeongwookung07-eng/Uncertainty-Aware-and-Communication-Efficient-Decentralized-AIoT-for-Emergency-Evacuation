@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+*.tmp
+experiment/result/v3/release/mqtt/live.json
+experiment/result/v3/release/recheck-*/
+*참가신청서*.docx

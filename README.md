@@ -6,6 +6,42 @@
 
 화재로 센서와 통신망이 손상될 때, 스마트 안내판은 어떤 정보를 믿고 어떤 메시지를 먼저 보내야 할까? AEGIS는 이 질문을 가상 대학 건물에서 실험하는 AIoT 프로젝트다. 센서는 온도·연기·인원·출구 상태를 측정하고, 각 안내판은 자신이 확보한 정보로 다음 대피 방향을 정한다.
 
+## 공모전 최종본
+
+팀장 궁영우 · 팀원 김준호
+
+[14쪽 보고서](experiment/result/v3/release/AEGIS.pdf) · [90초 비교 영상](experiment/result/v3/release/AEGIS.mp4) · [결과표](experiment/result/v3/E23_means.csv) · [재현 검증 200건](experiment/result/v3/release/verification.csv) · [실패 사례](experiment/result/v3/release/failures.json)
+
+![시드 150007 대피 화면](experiment/result/v3/release/preview.png)
+
+V3는 TabM과 Listwise 메시지 선택에 EP6 긴급 중계와 R5 경로 규칙을 결합한다. E23의 Extreme 100개 시드에서 Fusion 완료율은 73.24%, V3는 98.76%였다. 같은 보호와 경로 규칙을 적용한 50개 별도 시드에서는 M3C가 99.15%, V3가 99.07%였다. 신규 모델만의 우위는 확인되지 않았다. 합성 환경의 연구용 결과이며 실제 대피 안내에 사용할 수 없다.
+
+### 시연
+
+검증 환경은 macOS, Python 3.14다. Mosquitto가 PATH에 있어야 한다. 아래 두 번째 명령으로 대시보드를 열고 별도 터미널에서 세 번째 명령을 실행한다. MQTT는 로컬 임시 포트에서 시작해 자동 종료한다. 영상은 저장한 재생 기록이며 실시간 탭만 실제 MQTT를 사용한다.
+
+```sh
+python3 -m pip install -r experiment/requirements.txt
+python3 -m streamlit run experiment/final_dashboard.py
+nice -n 12 python3 -B -m experiment.demo_mqtt
+```
+
+### 저장된 결과 검산과 재현
+
+```sh
+python3 -B -m experiment.release_audit
+nice -n 12 python3 -B -m experiment.check_final
+python3 -B -m experiment.release_graphs
+python3 -B -m experiment.demo_video
+python3 -B -m experiment.release_pdf
+```
+
+첫 명령은 기존 통계와 분할을 대조한다. 두 번째 명령은 매 실행마다 E23의 선별된 200건을 재생한다. 시드 150001~150007, 150037, 150050, 150057을 사용한다. 저장된 freeze.json과 가중치 및 데이터가 필요하다. 영상 재생성은 FFmpeg의 libopenh264 인코더와 맥의 Apple SD Gothic Neo, PDF는 AppleGothic.ttf가 필요하다. PDF용 한글 글꼴은 AEGIS_FONT로 지정할 수 있다.
+
+[실험별 결과와 한계](experiment/result/v3/RESULTS.md) · [통신량 분해](experiment/result/v3/release/bytes.csv) · [450회 대조 실험](experiment/result/v3/E20_control.csv) · [검증 기록](experiment/result/v3/release/README.md)
+
+기존 E01~E23을 새로 돌릴 필요가 없다. 아래에는 초기 설계와 학습 과정을 보존했다.
+
 ## 해결하려는 문제
 
 | AIoT 환경의 문제 | AEGIS의 접근 |
