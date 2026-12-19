@@ -1,0 +1,988 @@
+{
+  "limit": 300,
+  "sensor_period": 1,
+  "decision_period": 1,
+  "default_people": 200,
+  "default_fires": 1,
+  "data_bytes": 32,
+  "ack_bytes": 8,
+  "design": [
+    [
+      "E02",
+      "0",
+      {
+        "delay": 0
+      },
+      "B3 B4 M1 M3 M3U Oracle"
+    ],
+    [
+      "E02",
+      "1",
+      {
+        "delay": 1
+      },
+      "B3 B4 M1 M3 M3U Oracle"
+    ],
+    [
+      "E02",
+      "3",
+      {
+        "delay": 3
+      },
+      "B3 B4 M1 M3 M3U Oracle"
+    ],
+    [
+      "E02",
+      "5",
+      {
+        "delay": 5
+      },
+      "B3 B4 M1 M3 M3U Oracle"
+    ],
+    [
+      "E02",
+      "10",
+      {
+        "delay": 10
+      },
+      "B3 B4 M1 M3 M3U Oracle"
+    ],
+    [
+      "E02",
+      "20",
+      {
+        "delay": 20
+      },
+      "B3 B4 M1 M3 M3U Oracle"
+    ],
+    [
+      "E02",
+      "30",
+      {
+        "delay": 30
+      },
+      "B3 B4 M1 M3 M3U Oracle"
+    ],
+    [
+      "E03",
+      "0",
+      {
+        "loss": 0,
+        "burst": false
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03",
+      "0.1",
+      {
+        "loss": 0.1,
+        "burst": false
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03",
+      "0.3",
+      {
+        "loss": 0.3,
+        "burst": false
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03",
+      "0.5",
+      {
+        "loss": 0.5,
+        "burst": false
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03",
+      "0.7",
+      {
+        "loss": 0.7,
+        "burst": false
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03",
+      "0.9",
+      {
+        "loss": 0.9,
+        "burst": false
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03",
+      "1",
+      {
+        "loss": 1,
+        "burst": false
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03B",
+      "0",
+      {
+        "loss": 0,
+        "burst": true
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03B",
+      "0.1",
+      {
+        "loss": 0.1,
+        "burst": true
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03B",
+      "0.3",
+      {
+        "loss": 0.3,
+        "burst": true
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03B",
+      "0.5",
+      {
+        "loss": 0.5,
+        "burst": true
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03B",
+      "0.7",
+      {
+        "loss": 0.7,
+        "burst": true
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03B",
+      "0.9",
+      {
+        "loss": 0.9,
+        "burst": true
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E03B",
+      "1",
+      {
+        "loss": 1,
+        "burst": true
+      },
+      "B0 B2 B3 M1 M3 FULL Oracle"
+    ],
+    [
+      "E04",
+      "1",
+      {
+        "budget": 1
+      },
+      "Random RR Periodic Highest Event Age Learned"
+    ],
+    [
+      "E04C",
+      "1-0",
+      {
+        "budget": 1,
+        "loss": 0
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "1-0.3",
+      {
+        "budget": 1,
+        "loss": 0.3
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "1-0.5",
+      {
+        "budget": 1,
+        "loss": 0.5
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "1-0.7",
+      {
+        "budget": 1,
+        "loss": 0.7
+      },
+      "RR Learned"
+    ],
+    [
+      "E04",
+      "0.75",
+      {
+        "budget": 0.75
+      },
+      "Random RR Periodic Highest Event Age Learned"
+    ],
+    [
+      "E04",
+      "0.5",
+      {
+        "budget": 0.5
+      },
+      "Random RR Periodic Highest Event Age Learned"
+    ],
+    [
+      "E04C",
+      "0.5-0",
+      {
+        "budget": 0.5,
+        "loss": 0
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "0.5-0.3",
+      {
+        "budget": 0.5,
+        "loss": 0.3
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "0.5-0.5",
+      {
+        "budget": 0.5,
+        "loss": 0.5
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "0.5-0.7",
+      {
+        "budget": 0.5,
+        "loss": 0.7
+      },
+      "RR Learned"
+    ],
+    [
+      "E04",
+      "0.25",
+      {
+        "budget": 0.25
+      },
+      "Random RR Periodic Highest Event Age Learned"
+    ],
+    [
+      "E04C",
+      "0.25-0",
+      {
+        "budget": 0.25,
+        "loss": 0
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "0.25-0.3",
+      {
+        "budget": 0.25,
+        "loss": 0.3
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "0.25-0.5",
+      {
+        "budget": 0.25,
+        "loss": 0.5
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "0.25-0.7",
+      {
+        "budget": 0.25,
+        "loss": 0.7
+      },
+      "RR Learned"
+    ],
+    [
+      "E04",
+      "0.1",
+      {
+        "budget": 0.1
+      },
+      "Random RR Periodic Highest Event Age Learned"
+    ],
+    [
+      "E04C",
+      "0.1-0",
+      {
+        "budget": 0.1,
+        "loss": 0
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "0.1-0.3",
+      {
+        "budget": 0.1,
+        "loss": 0.3
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "0.1-0.5",
+      {
+        "budget": 0.1,
+        "loss": 0.5
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "0.1-0.7",
+      {
+        "budget": 0.1,
+        "loss": 0.7
+      },
+      "RR Learned"
+    ],
+    [
+      "E04",
+      "0.05",
+      {
+        "budget": 0.05
+      },
+      "Random RR Periodic Highest Event Age Learned"
+    ],
+    [
+      "E04C",
+      "0.05-0",
+      {
+        "budget": 0.05,
+        "loss": 0
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "0.05-0.3",
+      {
+        "budget": 0.05,
+        "loss": 0.3
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "0.05-0.5",
+      {
+        "budget": 0.05,
+        "loss": 0.5
+      },
+      "RR Learned"
+    ],
+    [
+      "E04C",
+      "0.05-0.7",
+      {
+        "budget": 0.05,
+        "loss": 0.7
+      },
+      "RR Learned"
+    ],
+    [
+      "E06",
+      "random-0",
+      {
+        "fault": "random",
+        "failure": 0
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "random-0.1",
+      {
+        "fault": "random",
+        "failure": 0.1
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "random-0.2",
+      {
+        "fault": "random",
+        "failure": 0.2
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "random-0.3",
+      {
+        "fault": "random",
+        "failure": 0.3
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "random-0.5",
+      {
+        "fault": "random",
+        "failure": 0.5
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "spatial-0",
+      {
+        "fault": "spatial",
+        "failure": 0
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "spatial-0.1",
+      {
+        "fault": "spatial",
+        "failure": 0.1
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "spatial-0.2",
+      {
+        "fault": "spatial",
+        "failure": 0.2
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "spatial-0.3",
+      {
+        "fault": "spatial",
+        "failure": 0.3
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "spatial-0.5",
+      {
+        "fault": "spatial",
+        "failure": 0.5
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "noisy-0",
+      {
+        "fault": "noisy",
+        "failure": 0
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "noisy-0.1",
+      {
+        "fault": "noisy",
+        "failure": 0.1
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "noisy-0.2",
+      {
+        "fault": "noisy",
+        "failure": 0.2
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "noisy-0.3",
+      {
+        "fault": "noisy",
+        "failure": 0.3
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "noisy-0.5",
+      {
+        "fault": "noisy",
+        "failure": 0.5
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "frozen-0",
+      {
+        "fault": "frozen",
+        "failure": 0
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "frozen-0.1",
+      {
+        "fault": "frozen",
+        "failure": 0.1
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "frozen-0.2",
+      {
+        "fault": "frozen",
+        "failure": 0.2
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "frozen-0.3",
+      {
+        "fault": "frozen",
+        "failure": 0.3
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "frozen-0.5",
+      {
+        "fault": "frozen",
+        "failure": 0.5
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "intermittent-0",
+      {
+        "fault": "intermittent",
+        "failure": 0
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "intermittent-0.1",
+      {
+        "fault": "intermittent",
+        "failure": 0.1
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "intermittent-0.2",
+      {
+        "fault": "intermittent",
+        "failure": 0.2
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "intermittent-0.3",
+      {
+        "fault": "intermittent",
+        "failure": 0.3
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E06",
+      "intermittent-0.5",
+      {
+        "fault": "intermittent",
+        "failure": 0.5
+      },
+      "B3 B4 M1 M3 FULL"
+    ],
+    [
+      "E07",
+      "999",
+      {
+        "down": 999
+      },
+      "StaticFallback LastRoute B5 M1 FULL"
+    ],
+    [
+      "E07",
+      "0",
+      {
+        "down": 0
+      },
+      "StaticFallback LastRoute B5 M1 FULL"
+    ],
+    [
+      "E07",
+      "10",
+      {
+        "down": 10
+      },
+      "StaticFallback LastRoute B5 M1 FULL"
+    ],
+    [
+      "E07",
+      "30",
+      {
+        "down": 30
+      },
+      "StaticFallback LastRoute B5 M1 FULL"
+    ],
+    [
+      "E07",
+      "60",
+      {
+        "down": 60
+      },
+      "StaticFallback LastRoute B5 M1 FULL"
+    ],
+    [
+      "E07",
+      "120",
+      {
+        "down": 120
+      },
+      "StaticFallback LastRoute B5 M1 FULL"
+    ],
+    [
+      "E07",
+      "partition",
+      {
+        "down": 10,
+        "partition": 10
+      },
+      "StaticFallback LastRoute B5 M1 FULL"
+    ],
+    [
+      "E07",
+      "recovery",
+      {
+        "down": 10,
+        "restore": 20
+      },
+      "StaticFallback LastRoute B5 M1 FULL"
+    ],
+    [
+      "E08C",
+      "0",
+      {
+        "delay": 5,
+        "loss": 0.3,
+        "delta": 0
+      },
+      "M3U"
+    ],
+    [
+      "E08C",
+      "0.25",
+      {
+        "delay": 5,
+        "loss": 0.3,
+        "delta": 0.25
+      },
+      "M3U"
+    ],
+    [
+      "E08C",
+      "0.5",
+      {
+        "delay": 5,
+        "loss": 0.3,
+        "delta": 0.5
+      },
+      "M3U"
+    ],
+    [
+      "E08C",
+      "1",
+      {
+        "delay": 5,
+        "loss": 0.3,
+        "delta": 1
+      },
+      "M3U"
+    ],
+    [
+      "E08C",
+      "2",
+      {
+        "delay": 5,
+        "loss": 0.3,
+        "delta": 2
+      },
+      "M3U"
+    ],
+    [
+      "E08D",
+      "limited",
+      {
+        "delay": 5,
+        "loss": 0.3,
+        "budget": 0.25
+      },
+      "NoVar Learned HighestU FULL"
+    ],
+    [
+      "E09",
+      "Normal",
+      {
+        "loss": 0,
+        "delay": 0,
+        "failure": 0,
+        "budget": 1
+      },
+      "B3 M1 M2 M3 M1C M3C M3U FULL Fusion"
+    ],
+    [
+      "E09",
+      "Moderate",
+      {
+        "loss": 0.3,
+        "delay": 5,
+        "failure": 0.1,
+        "budget": 0.5
+      },
+      "B3 M1 M2 M3 M1C M3C M3U FULL Fusion"
+    ],
+    [
+      "E09",
+      "Severe",
+      {
+        "loss": 0.7,
+        "delay": 15,
+        "failure": 0.3,
+        "budget": 0.25
+      },
+      "B3 M1 M2 M3 M1C M3C M3U FULL Fusion"
+    ],
+    [
+      "E10",
+      "A",
+      {
+        "loss": 0.3,
+        "failure": 0.3
+      },
+      "B3 M1 FULL"
+    ],
+    [
+      "E10",
+      "B",
+      {
+        "loss": 0.3,
+        "failure": 0.3,
+        "layout": "B"
+      },
+      "B3 M1 FULL"
+    ],
+    [
+      "E10",
+      "C",
+      {
+        "loss": 0.3,
+        "failure": 0.3,
+        "layout": "C"
+      },
+      "B3 M1 FULL"
+    ],
+    [
+      "E10",
+      "300",
+      {
+        "loss": 0.3,
+        "failure": 0.3,
+        "people": 300
+      },
+      "B3 M1 FULL"
+    ],
+    [
+      "E10",
+      "two_exits",
+      {
+        "loss": 0.3,
+        "failure": 0.3,
+        "blocked": 2
+      },
+      "B3 M1 FULL"
+    ],
+    [
+      "E10",
+      "three_fires",
+      {
+        "loss": 0.3,
+        "failure": 0.3,
+        "fires": 3
+      },
+      "B3 M1 FULL"
+    ],
+    [
+      "E10",
+      "fast",
+      {
+        "loss": 0.3,
+        "failure": 0.3,
+        "fast": true
+      },
+      "B3 M1 FULL"
+    ],
+    [
+      "E10",
+      "spatial",
+      {
+        "loss": 0.3,
+        "failure": 0.3,
+        "fault": "spatial"
+      },
+      "B3 M1 FULL"
+    ],
+    [
+      "E10",
+      "burst",
+      {
+        "loss": 0.3,
+        "failure": 0.3,
+        "burst": true
+      },
+      "B3 M1 FULL"
+    ],
+    [
+      "E10",
+      "noise",
+      {
+        "loss": 0.3,
+        "failure": 0.3,
+        "fault": "noisy"
+      },
+      "B3 M1 FULL"
+    ],
+    [
+      "E10",
+      "low",
+      {
+        "loss": 0.3,
+        "failure": 0.3,
+        "low": true
+      },
+      "B3 M1 FULL"
+    ],
+    [
+      "E12",
+      "Normal",
+      {
+        "people": 100,
+        "loss": 0,
+        "delay": 0,
+        "failure": 0,
+        "budget": 1,
+        "fires": 1,
+        "blocked": 0,
+        "down": 999,
+        "partition": 999
+      },
+      "B0 B1 B2 B3 B5 M1 M3 FULL Fusion"
+    ],
+    [
+      "E12",
+      "Moderate",
+      {
+        "people": 150,
+        "loss": 0.2,
+        "delay": 3,
+        "failure": 0.1,
+        "budget": 0.75,
+        "fires": 1,
+        "blocked": 1,
+        "down": 999,
+        "partition": 999
+      },
+      "B0 B1 B2 B3 B5 M1 M3 FULL Fusion"
+    ],
+    [
+      "E12",
+      "Severe",
+      {
+        "people": 200,
+        "loss": 0.5,
+        "delay": 10,
+        "failure": 0.3,
+        "budget": 0.25,
+        "fires": 2,
+        "blocked": 1,
+        "down": 0,
+        "partition": 999
+      },
+      "B0 B1 B2 B3 B5 M1 M3 FULL Fusion"
+    ],
+    [
+      "E12",
+      "Extreme",
+      {
+        "people": 300,
+        "loss": 0.7,
+        "delay": 20,
+        "failure": 0.5,
+        "budget": 0.1,
+        "fires": 3,
+        "blocked": 2,
+        "down": 0,
+        "partition": 0
+      },
+      "B0 B1 B2 B3 B5 M1 M3 FULL Fusion"
+    ],
+    [
+      "E12",
+      "Timeline",
+      {
+        "timeline": true,
+        "down": 10,
+        "partition": 24
+      },
+      "B0 B2 B3 B5 M1 M3 FULL Fusion"
+    ]
+  ]
+}

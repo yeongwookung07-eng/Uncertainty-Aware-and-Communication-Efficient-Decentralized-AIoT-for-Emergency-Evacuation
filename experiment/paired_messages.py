@@ -61,7 +61,7 @@ class LocalSimulation(Simulation):
         return result
 
 
-def intervention(seed, predictor, previous, risk):
+def intervention(seed, predictor, previous, risk, *, evaluate=rollout, candidate_count=12):
     rng = random.Random(seed)
     sim = LocalSimulation(seed=seed,people=rng.randint(120,300),fires=rng.randint(1,3),
                      loss=rng.choice([0,.3,.5,.7]),delay=rng.choice([0,1,3,5]),
@@ -78,7 +78,7 @@ def intervention(seed, predictor, previous, risk):
     sim.time += 1
     sim.fire()
     sim.sense_and_send()
-    candidates = [p[2:] for p in rng.sample(packets,12)]
+    candidates = [p[2:] for p in rng.sample(packets,min(len(packets),candidate_count))]
     rows = message_inputs(sim,candidates,predictor)
     for _ in range(sim.delay):
         sim.move({})
@@ -107,7 +107,7 @@ def intervention(seed, predictor, previous, risk):
     from copy import copy
     base = copy(sim)
     base.usage = sim.usage.copy()
-    baseline = rollout(base,signs)
+    baseline = evaluate(base,signs)
     old_p,old_std = predict(previous,features([vector(sim,*args) for args in candidates]))
     for i,(d,n,obs) in enumerate(candidates):
         j = len(pairs)+i
@@ -118,7 +118,7 @@ def intervention(seed, predictor, previous, risk):
             if sim.owner[start]==d:
                 updated[start] = route(sim.graph,start,view,sim.time,'B3')
         base.usage = sim.usage.copy()
-        cost = rollout(base,updated) if updated!=signs else baseline
+        cost = evaluate(base,updated) if updated!=signs else baseline
         yield [seed,d,n,*rows[i],*message(sim,d,n,obs,old_p[i],old_std[i]),
                baseline,cost,baseline-cost]
 

@@ -1,0 +1,19 @@
+{
+  "sha256": {
+    "tab1.pt": "2601626d8ab1396e5ad16c57dc51e05001fd76d200ecd3ca4fa3b954e9e43f7f",
+    "tab4.pt": "58a5ff209a812e08d6aaa352c50191ccd3cd91fcd0d88abf3ae76aad984b1c0e",
+    "value.joblib": "8e44246f00432f25fd850c2749e38f229dc7ce8e396a20af7436a4dbf9bb383d",
+    "ranker.joblib": "487bfc74a44204a19b841b825f3f5321f8368662aed0cd2662b0247a644d00c2",
+    "tab32.pt": "c9b56d8626562a2429b18cec7f31784bbe4b8ec893cf6677b788079192f05b2f",
+    "tab16.pt": "8599131f491820e06b43b696aa8e226bd4ec6d48a5fe0d1bd794a421801c4094",
+    "tab8.pt": "8987def5f641d056535f476b6f977139e5ae9ae852e28edff1e4337718f3b7ca",
+    "risk.joblib": "5e6deef1bfbded847301682bd415b64537966d5290295828d6271327d7fc2da7"
+  },
+  "tabm_k": 8,
+  "blocks": 2,
+  "width": 32,
+  "risk_trees": 100,
+  "rank_trees": 50,
+  "regression_trees": 2,
+  "uncertainty_weight": 1
+}
