@@ -11,7 +11,7 @@ from sklearn.metrics import r2_score
 HORIZONS = [10,30,60]
 
 
-def costs(base,signs):
+def costs(base,signs,horizons=HORIZONS):
     sim = copy(base)
     for attr in ['people','transit','heat','smoke','usage']:
         setattr(sim,attr,getattr(base,attr).copy())
@@ -21,7 +21,7 @@ def costs(base,signs):
     for step in range(1,61):
         waiting += len(sim.people)
         sim.move(signs.copy())
-        if step in HORIZONS:
+        if step in horizons:
             values.append((5*len(sim.people)+(3*(sim.exposure-base.exposure)+waiting)/step)/count)
         sim.time += 1
         sim.fire()
