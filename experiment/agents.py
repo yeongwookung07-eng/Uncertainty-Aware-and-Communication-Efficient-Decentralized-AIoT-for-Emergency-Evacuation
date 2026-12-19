@@ -7,9 +7,17 @@ from environment.simulation import Simulation, Reading, building, route
 from experiment.risk import MODEL, features, predict
 
 
+def blocked_edges(layout):
+    return {'A': [], 'B': [('J1','J2'),('J9','J10')],
+            'C': [('J4','J5'),('J6','J7')]}[layout]
+
+
 @lru_cache(None)
-def distances(start):
+def distances(start, layout="A"):
     graph = building()
+    for a,b in blocked_edges(layout):
+        del graph[a][b]
+        del graph[b][a]
     queue = [(0, start)]
     result = {}
     while queue:
@@ -23,7 +31,7 @@ def distances(start):
 
 
 def vector(sim, dest, node, obs):
-    eta = max(1, distances(dest)[node])
+    eta = max(1, distances(dest, getattr(sim, "layout", "A"))[node])
     if obs is None:
         return [np.nan, np.nan, np.nan, np.nan, sim.loss, np.nan, eta]
     return [obs.temperature, obs.smoke, obs.slope, sim.time-obs.time,
@@ -32,7 +40,7 @@ def vector(sim, dest, node, obs):
 
 def message(sim, dest, node, obs, probability, uncertainty):
     return [probability, uncertainty, obs.risk, obs.slope, obs.crowd, int(obs.closed),
-            distances(dest)[node], int(node.startswith('E')), sim.loss, sim.delay]
+            distances(dest, getattr(sim, "layout", "A"))[node], int(node.startswith('E')), sim.loss, sim.delay]
 
 
 def forecast(obs, probability, uncertainty):
@@ -43,6 +51,8 @@ def forecast(obs, probability, uncertainty):
 
 
 class Agents(Simulation):
+    layout = "A"
+
     def __init__(self, predictor='risk', value_predictor='boosting', **scenario):
         super().__init__(policy='B3', **scenario)
         if value_predictor == 'tabm':
@@ -78,7 +88,7 @@ class Agents(Simulation):
         candidates = [p[2:] for p in packets]
         probs, std = self.estimate([
             [obs.temperature, obs.smoke, obs.slope, self.delay, self.loss,
-             obs.crowd, max(1, distances(dest)[node])]
+             obs.crowd, max(1, distances(dest, self.layout)[node])]
             for dest,node,obs in candidates
         ])
         scores = self.value.predict([message(self,*args,p,u)
