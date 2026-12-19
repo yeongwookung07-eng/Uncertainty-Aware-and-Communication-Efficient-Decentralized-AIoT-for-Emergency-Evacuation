@@ -1,0 +1,249 @@
+{
+  "config": [
+    "D",
+    6,
+    5,
+    null,
+    0.25,
+    null
+  ],
+  "seeds": [
+    150001,
+    150100
+  ],
+  "scenes": {
+    "Normal": {
+      "people": 100,
+      "loss": 0,
+      "delay": 0,
+      "failure": 0,
+      "budget": 1,
+      "fires": 1,
+      "blocked": 0,
+      "down": 999,
+      "partition": 999
+    },
+    "Moderate": {
+      "people": 150,
+      "loss": 0.2,
+      "delay": 3,
+      "failure": 0.1,
+      "budget": 0.75,
+      "fires": 1,
+      "blocked": 1,
+      "down": 999,
+      "partition": 999
+    },
+    "Severe": {
+      "people": 200,
+      "loss": 0.5,
+      "delay": 10,
+      "failure": 0.3,
+      "budget": 0.25,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    },
+    "Extreme": {
+      "people": 300,
+      "loss": 0.7,
+      "delay": 20,
+      "failure": 0.5,
+      "budget": 0.1,
+      "fires": 3,
+      "blocked": 2,
+      "down": 0,
+      "partition": 0
+    },
+    "Timeline": {
+      "timeline": true,
+      "down": 10,
+      "partition": 24
+    },
+    "Long": {
+      "people": 300,
+      "loss": 0.5,
+      "delay": 15,
+      "budget": 0.1,
+      "failure": 0,
+      "blocked": 1,
+      "fires": 1,
+      "down": 0,
+      "long": true
+    },
+    "Recovery": {
+      "people": 300,
+      "loss": 0.7,
+      "delay": 20,
+      "failure": 0,
+      "budget": 0.1,
+      "fires": 3,
+      "blocked": 2,
+      "down": 0,
+      "partition": 0,
+      "recover": 65
+    },
+    "loss_0": {
+      "people": 200,
+      "loss": 0,
+      "delay": 10,
+      "failure": 0.3,
+      "budget": 0.25,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    },
+    "loss_0.3": {
+      "people": 200,
+      "loss": 0.3,
+      "delay": 10,
+      "failure": 0.3,
+      "budget": 0.25,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    },
+    "loss_0.5": {
+      "people": 200,
+      "loss": 0.5,
+      "delay": 10,
+      "failure": 0.3,
+      "budget": 0.25,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    },
+    "loss_0.7": {
+      "people": 200,
+      "loss": 0.7,
+      "delay": 10,
+      "failure": 0.3,
+      "budget": 0.25,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    },
+    "loss_0.9": {
+      "people": 200,
+      "loss": 0.9,
+      "delay": 10,
+      "failure": 0.3,
+      "budget": 0.25,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    },
+    "budget_0.05": {
+      "people": 200,
+      "loss": 0.5,
+      "delay": 10,
+      "failure": 0.3,
+      "budget": 0.05,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    },
+    "budget_0.1": {
+      "people": 200,
+      "loss": 0.5,
+      "delay": 10,
+      "failure": 0.3,
+      "budget": 0.1,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    },
+    "budget_0.25": {
+      "people": 200,
+      "loss": 0.5,
+      "delay": 10,
+      "failure": 0.3,
+      "budget": 0.25,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    },
+    "budget_0.5": {
+      "people": 200,
+      "loss": 0.5,
+      "delay": 10,
+      "failure": 0.3,
+      "budget": 0.5,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    },
+    "failure_0.1": {
+      "people": 200,
+      "loss": 0.5,
+      "delay": 10,
+      "failure": 0.1,
+      "budget": 0.25,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    },
+    "failure_0.3": {
+      "people": 200,
+      "loss": 0.5,
+      "delay": 10,
+      "failure": 0.3,
+      "budget": 0.25,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    },
+    "failure_0.5": {
+      "people": 200,
+      "loss": 0.5,
+      "delay": 10,
+      "failure": 0.5,
+      "budget": 0.25,
+      "fires": 2,
+      "blocked": 1,
+      "down": 0,
+      "partition": 999
+    }
+  },
+  "hashes": {
+    "model/forest.joblib": "bebaebec202d8583c2b567d6001586955b2884403d53f28f57777537d8658523",
+    "model/value.joblib": "c9f5d963af06289a7ea6c2de3129e61d9d41eef9b75f84e001c2300f6af5728e",
+    "model/communication_only.joblib": "0a325ad5fd6a59824275aa289a11ac3adddc289f9bfc1a03954b29f276058c9d",
+    "model/risk.joblib": "d21d0426f1dfd878a5cf92b2b9ef2298f0d41f36579798f27bafce1e51a133ad",
+    "model/v2/value.joblib": "8e44246f00432f25fd850c2749e38f229dc7ce8e396a20af7436a4dbf9bb383d",
+    "model/v2/ranker.joblib": "487bfc74a44204a19b841b825f3f5321f8368662aed0cd2662b0247a644d00c2",
+    "model/v2/risk.joblib": "5e6deef1bfbded847301682bd415b64537966d5290295828d6271327d7fc2da7",
+    "model/v3/E13Exposure.joblib": "87c776a6e2f9c5ae34f6ef6c369e61663b7bedb90efd2afbb97dbe4a80260a8b",
+    "model/v3/E13Balanced.joblib": "fd04f395f130d41ebdf82b1c01255deb53952d6abf064ce092110dd62ad97200",
+    "model/v3/E13Completion.joblib": "143796a53814d13395c9d8860f43e121359f16de11c48b13539f0443871dbfe3",
+    "model/v3/Completion.joblib": "7743cae7a17e1380afcb4e92192aa901df270e8af20971ea8581f4fb6439f30d",
+    "model/v3/E13Safety.joblib": "a418c55b98d03370b4ce062e5446acc6f9eb0344af49a3981a418d89ebd17dfa",
+    "model/v3/Exposure.joblib": "fde983d9c90125d6fcb5b39acd9a1cb0acfa8a3ae01937bae5e988dc0970ffa5",
+    "model/v3/Safety.joblib": "ac6d314295f470bba4e3e0da2e64ebe7234645beb4201f6299ae56eafaeb0a73",
+    "model/v3/Balanced.joblib": "818a5dac6825f28344b6cf470ceba246dad52e7de08636a60550d9fa43c50fd2",
+    "model/tabm.pt": "14713026ef41e023885404e592529ae90ec4d43fdcd39f026ab7b9cd9e676e9e",
+    "model/tabm_value.pt": "505f7e19b8713f848032985f7f6176b700c49137ac9183a6a803e42152cb8d4e",
+    "model/v2/tab1.pt": "2601626d8ab1396e5ad16c57dc51e05001fd76d200ecd3ca4fa3b954e9e43f7f",
+    "model/v2/tab4.pt": "58a5ff209a812e08d6aaa352c50191ccd3cd91fcd0d88abf3ae76aad984b1c0e",
+    "model/v2/tab32.pt": "c9b56d8626562a2429b18cec7f31784bbe4b8ec893cf6677b788079192f05b2f",
+    "model/v2/tab16.pt": "8599131f491820e06b43b696aa8e226bd4ec6d48a5fe0d1bd794a421801c4094",
+    "model/v2/tab8.pt": "8987def5f641d056535f476b6f977139e5ae9ae852e28edff1e4337718f3b7ca",
+    "experiment/result/additional/two_stage.joblib": "f4b0f0a6deb8260c7d91e25990f29edd8bea10b091777523b028d0e49c17b3f1",
+    "experiment/v3.py": "74c7b83a475185e6cb8d17ab2ecd7d39dadad8d495f088794eed202adbe3b74a",
+    "experiment/v3_suite.py": "25f3e2e201cd8b77d971f8df9cc8acc7ad15aebcef1fcdc879382b89f9cb431e",
+    "experiment/protocol.py": "62494a077562aa6c500239d10cff0022f1a39bafeef5f77fe1c8a207c10b44d4",
+    "experiment/paired_messages.py": "a79c329bbf017004f8ecc463a8536064a2e1a04adf7a8bfa08e8ad203f44a3dc"
+  }
+}

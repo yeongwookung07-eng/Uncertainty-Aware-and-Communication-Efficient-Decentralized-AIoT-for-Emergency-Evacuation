@@ -1,0 +1,86 @@
+[
+  {
+    "test": 1,
+    "attempts": 19,
+    "payload_bytes": 1700,
+    "received": 57,
+    "delivery": 1.0,
+    "latency_ms": 4.98897812876589,
+    "decision_ms": 0.891032224324973,
+    "cached": 0,
+    "server": 19,
+    "recovery_s": null
+  },
+  {
+    "test": 2,
+    "attempts": 0,
+    "payload_bytes": 0,
+    "received": 0,
+    "delivery": null,
+    "latency_ms": null,
+    "decision_ms": 1.0029888983505468,
+    "cached": 30,
+    "server": 0,
+    "recovery_s": null
+  },
+  {
+    "test": 3,
+    "attempts": 19,
+    "payload_bytes": 1699,
+    "received": 38,
+    "delivery": 0.6666666666666666,
+    "latency_ms": 5.481729124623694,
+    "decision_ms": 1.113497753210954,
+    "cached": 0,
+    "server": 19,
+    "recovery_s": null
+  },
+  {
+    "test": 4,
+    "attempts": 8,
+    "payload_bytes": 720,
+    "received": 24,
+    "delivery": 1.0,
+    "latency_ms": 159.62085935946865,
+    "decision_ms": 1.112310810034008,
+    "cached": 24,
+    "server": 8,
+    "recovery_s": null
+  },
+  {
+    "test": 5,
+    "attempts": 20,
+    "payload_bytes": 0,
+    "received": 0,
+    "delivery": 0.0,
+    "latency_ms": null,
+    "decision_ms": 1.057913895541181,
+    "cached": 30,
+    "server": 0,
+    "recovery_s": null
+  },
+  {
+    "test": 6,
+    "attempts": 19,
+    "payload_bytes": 1705,
+    "received": 57,
+    "delivery": 1.0,
+    "latency_ms": 5.40112868245495,
+    "decision_ms": 1.0616272205911708,
+    "cached": 0,
+    "server": 0,
+    "recovery_s": null
+  },
+  {
+    "test": 7,
+    "attempts": 39,
+    "payload_bytes": 3266,
+    "received": 108,
+    "delivery": 0.9230769230769231,
+    "latency_ms": 4.82957755081804,
+    "decision_ms": 0.9270457554968041,
+    "cached": 6,
+    "server": 36,
+    "recovery_s": 0.42191366699989885
+  }
+]

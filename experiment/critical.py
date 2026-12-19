@@ -85,7 +85,7 @@ def encode(tab,raw):
     return raw
 
 
-def train_data(start,size):
+def train_data(start,size,components=False):
     rows,targets = [],[]
     rng = np.random.default_rng(start)
     for seed in range(start,start+size):
@@ -104,8 +104,11 @@ def train_data(start,size):
             array[CHANNEL+1,CHANNEL] = actual
             cases.append(array)
         selected = cost(cases,w[0],w[1]).argmin(1)
-        n,pet,het,_ = outcomes(selected,w,phase,np.zeros((31,3)))
+        n,pet,het,detour = outcomes(selected,w,phase,np.zeros((31,3)))
         loss = (5*(w[6][phase]-n)+(pet+3*het)/300)/w[6][phase]
+        if components:
+            count = w[6][phase]
+            loss = np.column_stack([count-n,het/DEADLINE,pet/DEADLINE,detour])/count
         targets.append(loss[0]-loss[1:])
         rows.append(local(w,phase,people,rng.choice([0,.3,.5,.7]),rng.choice([.05,.1,.25,.5]),
                           rng.choice([0,5,15]),np.where(known,30,-1)))
@@ -146,12 +149,13 @@ def twostage(x,artifacts):
     return priority,listwise.predict(x).reshape(-1,30),p
 
 
-def evaluate(seed,people,artifacts):
+def evaluate(seed,people,artifacts,extra=None):
+    extra = extra or {}
     w = world(seed,people)
     length,capacity,_,_,_,_,counts,waves = w
     # Budget and loss are paired across policies. One broadcast reaches the upstream signs.
     settings = [(loss,budget,delay,m) for loss in [0,.3,.5,.7] for budget in [.05,.1,.25,.5]
-                for delay in [0,5,15] for m in METHODS]
+                for delay in [0,5,15] for m in [*METHODS,*extra]]
     loss,budget,delay,method = [np.array(a) for a in zip(*settings)]
     total = len(settings)
     known = [np.zeros((total,30)) for _ in range(3)]
@@ -162,7 +166,7 @@ def evaluate(seed,people,artifacts):
     prev = np.zeros_like(last,dtype=bool)
     for phase,(p,closed,load,drop,random_score) in enumerate(waves):
         age = np.where(last<0,-1,30*(phase-last))
-        need = np.isin(method,['Ranking','Regression','TwoStage','Listwise'])
+        need = np.isin(method,['Ranking','Regression','TwoStage','Listwise',*extra])
         # Cache identical sender views across budget/loss/age combinations.
         keys,lookup = np.unique(np.column_stack([loss[need],budget[need],delay[need],age[need]]),
                                 axis=0,return_inverse=True)
@@ -175,6 +179,8 @@ def evaluate(seed,people,artifacts):
         score = np.zeros_like(last,dtype=float)
         for m,v in [('Ranking',ranked),('Regression',values),('TwoStage',two),('Listwise',alt)]:
             score[method==m] = v[lookup[method[need]==m]]
+        for m,model in extra.items():
+            score[method==m] = model.predict(x).reshape(-1,30)[lookup[method[need]==m]]
         score[method=='Random'] = random_score
         score[method=='Risk'] = p
         score[method=='Age'] = -last[method=='Age']+random_score*.01
