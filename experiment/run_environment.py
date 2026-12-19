@@ -7,7 +7,7 @@ from environment.simulation import Simulation
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--policy', choices=[f'B{i}' for i in range(6)], default='B3')
+    parser.add_argument('--policy', choices=[f'B{i}' for i in range(6)] + ['AEGIS','AEGIS-TabM','AEGIS-DualTabM'], default='B3')
     for name, default in dict(seed=1, people=150, delay=3, fires=1, loss=.3, budget=1., failure=.1).items():
         parser.add_argument('--'+name, type=type(default), default=default)
     parser.add_argument('--server-down', action='store_true')
@@ -15,7 +15,14 @@ def main():
     parser.add_argument('--closed-exit', choices=['E0','E1','E2','E3'])
     args = vars(parser.parse_args())
     closed = args.pop('closed_exit')
-    sim = Simulation(**args)
+    if args['policy'].startswith('AEGIS'):
+        from experiment.agents import Agents
+        policy = args.pop('policy')
+        predictor = 'risk' if policy == 'AEGIS' else 'tabm'
+        value_predictor = 'tabm' if policy == 'AEGIS-DualTabM' else 'boosting'
+        sim = Agents(predictor, value_predictor, **args)
+    else:
+        sim = Simulation(**args)
     if closed:
         sim.closed.add(closed)
     path = Path(__file__).parent / 'result' / 'environment_latest.csv'
@@ -23,6 +30,8 @@ def main():
     with path.open('w', newline='') as output:
         for tick in range(300):
             row = sim.step()
+            if hasattr(sim, 'signs'):
+                row.update(sim.signs)
             if tick == 0:
                 writer = csv.DictWriter(output, fieldnames=row)
                 writer.writeheader()

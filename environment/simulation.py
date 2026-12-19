@@ -127,7 +127,14 @@ class Simulation:
                 packets.append((priority, self.radio.random(), dest, n, obs))
         if self.policy in ('B0','B1') or (central and self.server_down):
             return
+        packets = self.order_packets(packets)
+        self.deliver(packets)
+
+    def order_packets(self, packets):
         packets.sort(key=lambda p: (p[0], p[1]) if self.policy=='B4' else p[1], reverse=True)
+        return packets
+
+    def deliver(self, packets):
         for _, _, dest, n, obs in packets[:int(len(packets)*self.budget)]:
             self.sent += 1
             if self.radio.random() >= self.loss and not (
@@ -143,7 +150,12 @@ class Simulation:
         self.time += 1
         self.fire()
         self.sense_and_send()
-        directions = {}
+        return self.move(self.guidance())
+
+    def guidance(self):
+        return {}
+
+    def move(self, directions):
         usage = Counter()
         for person, node in list(self.people.items()):
             self.exposure += (self.heat[node]+self.smoke[node])/2 >= .6
