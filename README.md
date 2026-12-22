@@ -10,7 +10,7 @@
 
 팀장 궁영우 · 팀원 김준호
 
-[최종 보고서 10쪽](doc/AEGIS_최종보고서.pdf) · [90초 비교 영상](experiment/result/v3/release/AEGIS.mp4) · [결과표](experiment/result/v3/E23_means.csv) · [재현 검증 200건](experiment/result/v3/release/verification.csv) · [실패 사례](experiment/result/v3/release/failures.json)
+[최종 보고서 11쪽](doc/AEGIS_최종보고서.pdf) · [90초 비교 영상](experiment/result/v3/release/AEGIS.mp4) · [결과표](experiment/result/v3/E23_means.csv) · [재현 검증 200건](experiment/result/v3/release/verification.csv) · [실패 사례](experiment/result/v3/release/failures.json)
 
 ![시드 150007 대피 화면](experiment/result/v3/release/preview.png)
 
